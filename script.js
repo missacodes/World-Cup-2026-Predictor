@@ -1,40 +1,40 @@
 
 const teams = [
         {
-            group: "Group A", name: ["Mexico", "South Africa", "South Korea", "Czech Republic"], images:["images/a_group/mexico.png", "images/a_group/southafrica.png", "images/a_group/southkorea.png", "images/a_group/czechia.png"]
+            group: "Group A", name: ["Mexico", "South Africa", "South Korea", "Czech Republic"]
         },
         {
-            group: "Group B", name: ["Canada", "Bosnia", "Qatar", "Switzerland"], images:["images/b_group/canada.png", "images/b_group/bosnia.png", "images/b_group/qatar.png", "images/b_group/switzerland.png"]
+            group: "Group B", name: ["Canada", "Bosnia", "Qatar", "Switzerland"]
          },
         {
-            group: "Group C", name: ["Brazil", "Haiti", "Morocco", "Scotland"], images:["images/c_group/brazil.png", "images/c_group/haiti.png", "images/c_group/morocco.png", "images/c_group/scotland.png"]
+            group: "Group C", name: ["Brazil", "Haiti", "Morocco", "Scotland"]
         },
         {
-            group: "Group D", name: ["USA", "Paraguay", "Australia", "Turkey"], images:["images/d_group/usa.png", "images/d_group/paraguay.png", "images/d_group/australia.png", "images/d_group/turkey.png"]
+            group: "Group D", name: ["USA", "Paraguay", "Australia", "Turkey"]
         },
         {
-            group: "Group E", name: ["Germany", "Curacao", "Ivory Coast", "Ecuador"], images:["images/e_group/germany.png", "images/e_group/curacao.png", "images/e_group/ivorycoast.png", "images/e_group/ecuador.png"]
+            group: "Group E", name: ["Germany", "Curacao", "Ivory Coast", "Ecuador"]
         },
         {
-            group: "Group F", name: ["Netherlands", "Japan", "Sweden", "Tunisia"], images:["images/f_group/netherlands.png", "images/f_group/japan.png", "images/f_group/sweden.png", "images/f_group/tunisia.png"]
+            group: "Group F", name: ["Netherlands", "Japan", "Sweden", "Tunisia"]
         },
         {
-            group: "Group G", name: ["Belgium", "Egypt", "Iran", "New Zealand"], images:["images/g_group/belgium.png", "images/g_group/egypt.png", "images/g_group/iran.png", "images/g_group/newzealand.png"]
+            group: "Group G", name: ["Belgium", "Egypt", "Iran", "New Zealand"]
         },
         {
-            group: "Group H", name: ["Spain", "Cape Verde", "Saudi Arabia", "Uruguay"], images:["images/h_group/spain.png", "images/h_group/capeverde.png", "images/h_group/saudiarabia.png", "images/h_group/uruguay.png"]
+            group: "Group H", name: ["Spain", "Cape Verde", "Saudi Arabia", "Uruguay"]
         },
         {
-            group: "Group I", name: ["France", "Senegal", "Iraq", "Norway"], images:["images/i_group/france.png", "images/i_group/senegal.png", "images/i_group/iraq.png", "images/i_group/norway.png"]
+            group: "Group I", name: ["France", "Senegal", "Iraq", "Norway"]
         },
         {
-            group: "Group J", name: ["Argentina", "Algeria", "Austria", "Jordan"], images:["images/j_group/argentina.png", "images/j_group/algeria.png", "images/j_group/austria.png", "images/j_group/jordan.png"]
+            group: "Group J", name: ["Argentina", "Algeria", "Austria", "Jordan"]
         },
         {
-            group: "Group K", name: ["Portugal", "DR Congo", "Uzbekistan", "Colombia"], images:["images/k_group/portugal.png", "images/k_group/drcongo.png", "images/k_group/uzbekistan.png", "images/k_group/colombia.png"]
+            group: "Group K", name: ["Portugal", "DR Congo", "Uzbekistan", "Colombia"]
         },
         {
-            group: "Group L", name: ["England", "Croatia", "Ghana", "Panama"], images:["images/l_group/england.png", "images/l_group/croatia.png", "images/l_group/ghana.png", "images/l_group/panama.png"]
+            group: "Group L", name: ["England", "Croatia", "Ghana", "Panama"]
         }
 
 ]
@@ -44,12 +44,6 @@ for (let i = 0; i < teams.length; i++) {
     rankings.push(teams[i].name.slice())
 }
 const third = []
-const teamImages = {}
-for (let i = 0; i < teams.length; i++) {
-    for (let j = 0; j < teams[i].name.length; j++) {
-        teamImages[teams[i].name[j]] = teams[i].images[j]
-    }
-}
 const rankBorders = ["2px solid gold", "2px solid silver", "2px solid #CD7F32", "2px solid red"]
 let dragSource = null
 const groupStage = document.getElementById("group-stage")
@@ -72,7 +66,7 @@ function renderGroup (groupIndex) {
             + " ondragstart='dragStart(event, " + groupIndex + ", " + j + ")'"
             + " ondragover='allowDrop(event)'"
             + " ondrop='dropTeam(event, " + groupIndex + ", " + j + ")'>"
-            + "<img src='" + teamImages[teamName] + "'>" + teamName
+            + teamName
             + "</li>"
     }
     document.getElementById("group-" + groupIndex).innerHTML = groupHtml
@@ -133,11 +127,9 @@ function startRound (matches, roundName, nextRound) {
     let roundHtml = "<h2>" + roundName + "</h2>" + "<br>" + "<ul>"
     for (let i = 0; i < matches.length; i++) {
         roundHtml += "<li id='match-" + i + "'>"
-            + "<img src='" + teamImages[matches[i][0]] + "'>"
             + "<span id='pick-" + matches[i][0] + "'>" + matches[i][0] + "</span>"
             + "<button onclick='pickWinner(\"" + matches[i][0] + "\", " + i + ")'> Pick </button>"
             + "<span> vs </span>"
-            + "<img src='" + teamImages[matches[i][1]] + "'>"
             + "<span id='pick-" + matches[i][1] + "'>" + matches[i][1] + "</span>"
             + "<button onclick='pickWinner(\"" + matches[i][1] + "\", " + i + ")'> Pick </button>"
             + "</li>"
@@ -168,12 +160,12 @@ function pickWinner (teamName, matchIndex) {
 }
 function showChampion (teamName) {
     knockoutStage.innerHTML += "<h2>Champion</h2>"
-        + "<p class='champion'><img src='" + teamImages[teamName] + "'> " + teamName + "</p>"
+        + "<p class='champion'>" + teamName + "</p>"
 }
 function pickThird () {
     let html3 = "<h2>Pick the 8 best 3rd placed teams</h2>"
         for (let i = 0; i < rankings.length; i++) {
-            html3 += "<li id='third-" + rankings[i][2] + "'><img src='" + teamImages[rankings[i][2]] + "'>" + rankings[i][2] + "<button onclick='selectThird(\"" + rankings[i][2] + "\")'> Pick </button></li>"
+            html3 += "<li id='third-" + rankings[i][2] + "'>" + rankings[i][2] + "<button onclick='selectThird(\"" + rankings[i][2] + "\")'> Pick </button></li>"
         }
         knockoutStage.innerHTML = html3;
 }

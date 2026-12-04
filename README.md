@@ -11,7 +11,7 @@ https://missacodes.github.io/World-Cup-2026-Predictor/
 - JavaScript (vanilla)
 
 ## Features
-- All 48 teams displayed with flags across 12 groups
+- All 48 teams displayed across 12 groups
 - Drag and drop to rank each group 1st to 4th, with colour-coded rank badges
 - Third place qualifier selection (pick your best 8)
 - Full knockout bracket: Round of 32, Round of 16, Quarterfinals, Semifinals, Final

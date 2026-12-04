@@ -90,14 +90,6 @@ li {
     font-weight: 600;
 }
 
-li img {
-    width: 30px;
-    height: 20px;
-    object-fit: cover;
-    border-radius: 2px;
-    flex-shrink: 0;
-}
-
 #group-stage ul { counter-reset: rank; }
 
 #group-stage li {
@@ -197,8 +189,6 @@ button:hover { background: var(--red); color: #fff; }
 }
 #knockout-stage li:hover { background: var(--panel-2); }
 
-#knockout-stage li img { width: 32px; height: 21px; }
-
 #knockout-stage li span {
     padding: 5px 11px;
     border-radius: 7px;
@@ -248,13 +238,6 @@ button:hover { background: var(--red); color: #fff; }
     border-radius: 14px;
     margin-top: 6px;
 }
-.champion img {
-    width: 52px;
-    height: 34px;
-    object-fit: cover;
-    border-radius: 3px;
-}
-
 @media (max-width: 720px) {
     header { padding: 28px 18px 20px; }
     #group-stage { padding: 0 18px; }
